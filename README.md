@@ -19,8 +19,7 @@ Agent 不会自动发现 `$HOME/.agents/rules/` 下的用户级 Rules，各项�
 
 项目级规则只需补充该项目特有的背景、约束、命令和例外，不应复制或改写用户级 Rule 的通用内容，也不应引用本仓库的 `AGENTS.md`。
 
-大多数 Agent 会自动发现 `$HOME/.agents/skills/` 下的用户级 Skills，无需在项目中显式
-引用。仅当 Agent 不支持自动发现时，才应在项目级规则入口中显式引用需要的 Skills。
+编写项目 `AGENTS.md` 时，若未说明客户端能力，默认按客户端支持自动发现并按需加载 `$HOME/.agents/skills/` 下的 Skills 处理，不写「按需加载 Skills」一节。仅在明确知道客户端不支持该机制时，才按下方示例手动引用所需的 Skills。
 
 ````markdown
 # AGENTS.md
@@ -44,10 +43,8 @@ Agent 不会自动发现 `$HOME/.agents/rules/` 下的用户级 Rules，各项�
 ````
 
 - 示例中的 `~` 表示当前用户主目录，与上文 `$HOME` 相同
-- 示例要求 Agent 能读取工作区之外的用户主目录文件，否则其中引用的 Rules 和 Skills
-  不会生效
-- Skills 一节仅在所用 Agent 不支持自动发现时才需要
-- 示例只列了部分 Skill，其余按需增补，路径格式相同
+- 仅当客户端不支持自动发现 Skills 时，才复制示例中的「按需加载 Skills」一节；示例只列出部分 Skills，按项目需要取舍或增补。
+- 示例要求 Agent 能读取工作区之外的用户主目录文件，否则其中引用的 Rules 和 Skills 不会生效。
 
 ## 同步仓库
 
