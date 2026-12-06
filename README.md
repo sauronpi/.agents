@@ -27,6 +27,7 @@ Agent 不会自动发现 `$HOME/.agents/rules/` 下的用户级 Rules，各项�
 ## 按需加载 Rules
 
 - 创建、修改或重构代码：`~/.agents/rules/code-implementation.md`
+- 执行终端命令、编写命令示例或书写路径（含纯文档任务）：`~/.agents/rules/commands-and-paths.md`
 - 委派子 Agent：`~/.agents/rules/subagent-selection.md`
 
 ## 按需加载 Skills
