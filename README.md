@@ -28,11 +28,10 @@ Agent 不会自动发现 `$HOME/.agents/rules/` 下的用户级 Rules，各项�
 
 - 创建、修改或重构代码：`~/.agents/rules/code-implementation.md`
 - 执行终端命令、编写命令示例或书写路径（含纯文档任务）：`~/.agents/rules/commands-and-paths.md`
-- 委派子 Agent：`~/.agents/rules/subagent-selection.md`
 
 ## 按需加载 Skills
 
-- 委派子 Agent：`~/.agents/skills/subagent-selection/SKILL.md`
+- 规划任务分工、评估委派收益或为子 Agent 选模：`~/.agents/skills/subagent-selection/SKILL.md`
 - 审查代码或文档：`~/.agents/skills/review/SKILL.md`
 - 检查 Markdown 文档格式与链接：`~/.agents/skills/markdown-check/SKILL.md`
 - 创建、修改或审查 C 代码：`~/.agents/skills/c-code-style/SKILL.md`
