@@ -24,18 +24,28 @@ Agent 不会自动发现 `$HOME/.agents/rules/` 下的用户级 Rules，各项�
 ````markdown
 # AGENTS.md
 
-## 按需加载 Rules
+## Rules
 
 - 创建、修改或重构代码：`~/.agents/rules/code-implementation.md`
 - 执行终端命令、编写命令示例或书写路径（含纯文档任务）：`~/.agents/rules/commands-and-paths.md`
 
 ## 按需加载 Skills
 
-- 规划任务分工、评估委派收益或为子 Agent 选模：`~/.agents/skills/subagent-selection/SKILL.md`
-- 审查代码或文档：`~/.agents/skills/review/SKILL.md`
-- 检查 Markdown 文档格式与链接：`~/.agents/skills/markdown-check/SKILL.md`
-- 创建、修改或审查 C 代码：`~/.agents/skills/c-code-style/SKILL.md`
-- 操作桌面软件或界面：`~/.agents/skills/gui-operation/SKILL.md`
+- 规划任务分工、评估并行或独立复核的收益、委派子 Agent 或选模：`~/.agents/skills/subagent-selection/SKILL.md`
+- 仅当用户明确要求第一性原理分析或主动选择此 Skill 时：`~/.agents/skills/first-principles/SKILL.md`
+- 正式审查代码或文档：`~/.agents/skills/review/SKILL.md`
+- 仅当用户或生效的项目规则明确要求对抗式审查时：`~/.agents/skills/adversarial-review/SKILL.md`
+- 创建、修改或审查 Skill：`~/.agents/skills/skill-authoring/SKILL.md`
+- 编写或修订 Markdown 事实性内容、核对证据、编排配图或组织文档资源：`~/.agents/skills/markdown-authoring/SKILL.md`
+- 检查 Markdown 格式、相对链接和资源引用：`~/.agents/skills/markdown-check/SKILL.md`
+- 创建、修改、审查或验证 Mermaid 图表：`~/.agents/skills/mermaid/SKILL.md`
+- 生成、修复或审阅 WaveDrom 数字时序图：`~/.agents/skills/wavedrom/SKILL.md`
+- 创建、修改、重构或审查 C 代码及 C/C++ 共享头文件：`~/.agents/skills/c-code-style/SKILL.md`
+- 实现或审查 Avalonia UI 的数据绑定、样式或控件行为：`~/.agents/skills/modern-avalonia/SKILL.md`
+- 诊断并加速运行缓慢的自动化测试套件：`~/.agents/skills/test-speedup/SKILL.md`
+- 通过桌面界面读取状态或操作软件：`~/.agents/skills/gui-operation/SKILL.md`
+- 查询或操作 Jira 项目、工单、评论、流转状态或工作日志：`~/.agents/skills/jira-operation/SKILL.md`
+- 操作显示器 OSD 菜单、验证设置或判读菜单异常：`~/.agents/skills/osd-operation/SKILL.md`
 
 ## 项目补充
 
@@ -43,7 +53,7 @@ Agent 不会自动发现 `$HOME/.agents/rules/` 下的用户级 Rules，各项�
 ````
 
 - 示例中的 `~` 表示当前用户主目录，与上文 `$HOME` 相同
-- 仅当客户端不支持自动发现 Skills 时，才复制示例中的「按需加载 Skills」一节；示例只列出部分 Skills，按项目需要取舍或增补。
+- 仅当客户端不支持自动发现 Skills 时，才复制示例中的「按需加载 Skills」一节；按项目需要选取条目。
 - 示例要求 Agent 能读取工作区之外的用户主目录文件，否则其中引用的 Rules 和 Skills 不会生效。
 
 ## 同步仓库
