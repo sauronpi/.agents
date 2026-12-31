@@ -42,6 +42,7 @@ Agent 不会自动发现 `$HOME/.agents/rules/` 下的用户级 Rules，各项�
 - 生成、修复或审阅 WaveDrom 数字时序图：`~/.agents/skills/wavedrom/SKILL.md`
 - 创建、修改、重构或审查 C 代码及 C/C++ 共享头文件：`~/.agents/skills/c-code-style/SKILL.md`
 - 实现或审查 Avalonia UI 的数据绑定、样式或控件行为：`~/.agents/skills/modern-avalonia/SKILL.md`
+- 设计、重构或审查跨平台应用的用户界面（布局、信息层级、交互状态与视觉走查）：`~/.agents/skills/ui-design/SKILL.md`
 - 诊断并加速运行缓慢的自动化测试套件：`~/.agents/skills/test-speedup/SKILL.md`
 - 通过桌面界面读取状态或操作软件：`~/.agents/skills/gui-operation/SKILL.md`
 - 查询或操作 Jira 项目、工单、评论、流转状态或工作日志：`~/.agents/skills/jira-operation/SKILL.md`
