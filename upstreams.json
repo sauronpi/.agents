@@ -1,0 +1,32 @@
+{
+  "upstreams": [
+    {
+      "name": "pstack",
+      "repository": "cursor/plugins",
+      "branch": "main",
+      "rootPath": "pstack",
+      "imported": [
+        {
+          "upstreamPath": "pstack/skills/in-your-own-words",
+          "localPath": "skills/in-your-own-words",
+          "lastSyncedCommit": "6806285baa693aa11896f68bdb1b9d12d54ff779"
+        },
+        {
+          "upstreamPath": "pstack/skills/bro",
+          "localPath": "skills/bro",
+          "lastSyncedCommit": "6806285baa693aa11896f68bdb1b9d12d54ff779"
+        },
+        {
+          "upstreamPath": "pstack/skills/architect",
+          "localPath": "skills/architect",
+          "lastSyncedCommit": "6806285baa693aa11896f68bdb1b9d12d54ff779"
+        },
+        {
+          "upstreamPath": "pstack/skills/reflect",
+          "localPath": "skills/reflect",
+          "lastSyncedCommit": "6806285baa693aa11896f68bdb1b9d12d54ff779"
+        }
+      ]
+    }
+  ]
+}

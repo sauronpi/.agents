@@ -8,6 +8,8 @@
 | 路径                       | 用途                                              |
 | -------------------------- | ------------------------------------------------- |
 | `AGENTS.md`                | 本仓库的维护规则，不对其他项目生效                |
+| `upstreams.json`           | 上游配置来源与已导入 Skill 同步进度               |
+| `upstreams/`               | 各上游仓库的离线 Skill 目录文档                   |
 | `rules/`                   | 可跨项目复用的用户级 Rules                        |
 | `skills/`                  | 可复用的任务能力，每个 Skill 以 `SKILL.md` 为入口 |
 | `.markdownlint-cli2.jsonc` | Markdown 扫描范围                                 |
@@ -33,9 +35,14 @@ Agent 不会自动发现 `$HOME/.agents/rules/` 下的用户级 Rules，各项�
 
 - 规划任务分工、评估并行或独立复核的收益、委派子 Agent 或选模：`~/.agents/skills/subagent-selection/SKILL.md`
 - 仅当用户明确要求第一性原理分析或主动选择此 Skill 时：`~/.agents/skills/first-principles/SKILL.md`
+- 仅当用户明确要求用自己的话复述目标或主动选择此 Skill 时：`~/.agents/skills/in-your-own-words/SKILL.md`
+- 仅当用户明确要求将上一条回复改写为大白话或主动选择此 Skill 时：`~/.agents/skills/bro/SKILL.md`
+- 仅当用户明确要求架构预设计或主动选择此 Skill 时：`~/.agents/skills/architect/SKILL.md`
+- 仅当用户明确要求复盘对话并沉淀到已有 Skill 时：`~/.agents/skills/reflect/SKILL.md`
 - 正式审查代码或文档：`~/.agents/skills/review/SKILL.md`
 - 仅当用户或生效的项目规则明确要求对抗式审查时：`~/.agents/skills/adversarial-review/SKILL.md`
 - 创建、修改或审查 Skill：`~/.agents/skills/skill-authoring/SKILL.md`
+- 浏览、刷新离线目录、按需导入或跟进升级上游 Skill：`~/.agents/skills/upstream-sync/SKILL.md`
 - 编写或修订 Markdown 事实性内容、核对证据、编排配图或组织文档资源：`~/.agents/skills/markdown-authoring/SKILL.md`
 - 检查 Markdown 格式、相对链接和资源引用：`~/.agents/skills/markdown-check/SKILL.md`
 - 创建、修改、审查或验证 Mermaid 图表：`~/.agents/skills/mermaid/SKILL.md`
@@ -81,6 +88,15 @@ find "$HOME/.agents/skills" -type f -name SKILL.md
 ```
 
 `$HOME` 表示当前用户的主目录。
+
+## 上游同步
+
+仓库根目录的 `upstreams.json` 登记跟踪的上游仓库及已导入 Skill 的同步进度，配合 [`skills/upstream-sync/SKILL.md`](skills/upstream-sync/SKILL.md) 使用。新增上游来源时只需在 `upstreams.json` 中追加条目。
+
+- **浏览与刷新目录**：可随时离线查阅 `upstreams/<name>.md`；对 Agent 说“刷新 `pstack` 上游目录”时，将从临时目录拉取最新清单并更新对应目录文档。
+- **按需导入**：选定某个上游 Skill 后，对 Agent 说“导入 `pstack` 的 `xxx`”，按本仓库规范新建本地 Skill；若离线目录缺失或未包含该条目则按本次提交生成或刷新目录，同步状态与统计并验证通过后，再记入 `imported`。
+- **检查与升级**：对 Agent 说“检查已导入的上游更新”，仅对 `imported` 中的条目校验提交历史并计算内容级增量 diff。确认升级且验证通过、或用户明确忽略该批变更时，推进对应条目的 `lastSyncedCommit`；选择暂缓或验证失败时保留原值。
+- **异常恢复**：网络失败、差异不完整、验证未通过，或旧提交缺失/历史重写（非目标提交祖先）时，停止正常升级并保留原 `lastSyncedCommit`；历史重写需经用户另行授权后，再通过全文比对重置该条目基线。
 
 ## 可迁移性
 
